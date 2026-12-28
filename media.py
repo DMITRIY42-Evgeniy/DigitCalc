@@ -2,22 +2,24 @@
 import hashlib, sys, wave
 from pathlib import Path
 
-EXPECTED = '36f38f5beb01f7710104a6d9ff112a138135c921394c1f8afa731965ed629843'
+EXPECTED = "597069ebeb42c307fd9d967a8ff3bc9b0169880db9c9fa3eabebc5ba92636be4"
 FILES = [
-    ('sound.wav', 9728, 28039382),
-    ('frames', 28049112, 17034624),
-    ('aura.wav', 45084536, 17738060),
-    ('aura.raw', 62822596, 38292480),
-    ('demons.wav', 101115080, 29382648),
-    ('demons.raw', 130497728, 63452160),
-    ('pop.wav', 193949888, 23236382),
-    ('pop.raw', 217186270, 62726400),
+    ("sound.wav", 10240, 28039382),
+    ("frames", 28049624, 17034624),
+    ("aura.wav", 45085048, 17738060),
+    ("aura.raw", 62823108, 38292480),
+    ("demons.wav", 101115592, 29382648),
+    ("demons.raw", 130498240, 63452160),
+    ("pop.wav", 193950400, 23236382),
+    ("pop.raw", 217186782, 62726400),
+    ("vox.wav", 279913184, 30580574),
+    ("vox.raw", 310493758, 66044160),
 ]
 
 if len(sys.argv) == 2:
     source = Path(sys.argv[1]).read_bytes()
     if hashlib.sha256(source).hexdigest() != EXPECTED:
-        sys.exit("Expected Calculator.exe from Calculator_PoPiPo_Win10.zip")
+        sys.exit("Expected Calculator.exe from DigitCalc_v1.1.0_Win10_x64.zip")
     for name, offset, size in FILES:
         Path(name).write_bytes(source[offset:offset+size])
 else:

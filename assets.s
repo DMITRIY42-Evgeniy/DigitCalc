@@ -292,3 +292,8 @@ demonFrames: .incbin "demons.raw"
 popSound: .incbin "pop.wav"
 .global popFrames
 popFrames: .incbin "pop.raw"
+.balign 8
+.global voxSound
+voxSound: .incbin "vox.wav"
+.global voxFrames
+voxFrames: .incbin "vox.raw"

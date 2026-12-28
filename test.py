@@ -12,12 +12,12 @@ MS double num(char*s){return atof(s);}
 MS int fmt(char*s,char*f,double x){return sprintf(s,f,x);}
 void input(char*s){while(*s)((void MS(*)(int))Apress)(*s++);puts((char*)As);}
 int main(){
-FILE*f=fopen("Calculator.exe","rb");assert(mmap((void*)0x400000,0x14000000,7,0x100022,-1,0)==(void*)0x400000);
+FILE*f=fopen("Calculator.exe","rb");assert(mmap((void*)0x400000,0x19000000,7,0x100022,-1,0)==(void*)0x400000);
 ''',file=f)
 for size,vma,off in re.findall(r'\d+ +\.\S+ +([0-9a-f]+) +([0-9a-f]+) +\S+ +([0-9a-f]+)',subprocess.check_output(['objdump','-h','Calculator.exe']).decode()):
  if int(off,16):print(f'fseek(f,0x{off},0);fread((void*)0x{vma},1,0x{size},f);',file=f)
 for k in subprocess.check_output(['nm','-u','app.o']).decode().split()[1::2]:
- if k not in ('audio','digits','frames','auraFrames','auraSound','demonSound','demonFrames','popSound','popFrames'):print(f'*(void**){a[k]}='+dict(atof='num',sprintf='fmt').get(k,'dummy')+';',file=f)
+ if k not in ('audio','digits','frames','auraFrames','auraSound','demonSound','demonFrames','popSound','popFrames','voxSound','voxFrames'):print(f'*(void**){a[k]}='+dict(atof='num',sprintf='fmt').get(k,'dummy')+';',file=f)
 print('''input("12+30=");assert(atoi((char*)As)==42);input("c8/0=");assert(*(int*)Aerr);input("c88005553535");assert(*(int*)Aplaying);
 ((void MS(*)(int))Aupdate)(555);
 int n=0;for(int i=0;i<768*540;i++)n+=!!((int*)Apixels)[i];printf("pixels %d\\n",n);assert(n);
@@ -36,4 +36,9 @@ input("747");assert(!*(int*)Aplaying);input("4");assert(*(int*)Aplaying&&*(int*)
 t+=181520;((long MS(*)(long,int,long,long))Aproc)(0,275,1,0);assert(*(int*)Aplaying);
 t+=20;((long MS(*)(long,int,long,long))Aproc)(0,275,1,0);assert(!*(int*)Aplaying);
 input("7474");((long MS(*)(long,int,long,long))Aproc)(0,258,27,0);assert(!*(int*)Aplaying);
+input("88");assert(!*(int*)Aplaying);input("9");assert(*(int*)Aplaying&&*(int*)Aaura==4);
+((void MS(*)(int))Aupdate)(720);fwrite((void*)Apixels,4,1280*720,fopen("voxtest.raw","wb"));
+t+=238900;((long MS(*)(long,int,long,long))Aproc)(0,275,1,0);assert(*(int*)Aplaying);
+t+=20;((long MS(*)(long,int,long,long))Aproc)(0,275,1,0);assert(!*(int*)Aplaying);
+input("889");((long MS(*)(long,int,long,long))Aproc)(0,258,27,0);assert(!*(int*)Aplaying);
 input("88005553535");assert(*(int*)Aplaying&&!*(int*)Aaura&&((int*)Abi)[1]==768);puts("OK");}''',file=f)

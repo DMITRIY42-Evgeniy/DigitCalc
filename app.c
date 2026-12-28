@@ -1,7 +1,7 @@
 typedef long H; typedef unsigned short W; typedef struct{int x,y,r,b;} R;
 extern H (*GetModuleHandleW)(),(*ExitProcess)(),(*GetTickCount)(),(*RegisterClassW)(),(*CreateWindowExW)(),(*DefWindowProcW)(),(*ShowWindow)(),(*GetMessageW)(),(*TranslateMessage)(),(*DispatchMessageW)(),(*LoadIconW)(),(*LoadCursorW)(),(*PostQuitMessage)(),(*BeginPaint)(),(*EndPaint)(),(*GetClientRect)(),(*DrawTextW)(),(*FillRect)(),(*InvalidateRect)(),(*SetTimer)(),(*KillTimer)(),(*GetWindowRect)(),(*SetWindowPos)(),(*SetProcessDPIAware)(),(*MessageBoxW)(),(*GetSystemMetrics)(),(*CreateFontW)(),(*SelectObject)(),(*DeleteObject)(),(*CreateSolidBrush)(),(*SetBkMode)(),(*SetTextColor)(),(*StretchDIBits)(),(*CreateCompatibleDC)(),(*CreateCompatibleBitmap)(),(*BitBlt)(),(*DeleteDC)(),(*PlaySoundW)();
 extern int (*sprintf)(char*,char*,...);extern double (*atof)(char*);
-extern unsigned char frames[],audio[],digits[],auraSound[],auraFrames[],demonFrames[],demonSound[],popSound[],popFrames[];int aura;
+extern unsigned char frames[],audio[],digits[],auraSound[],auraFrames[],demonFrames[],demonSound[],popSound[],popFrames[],voxFrames[],voxSound[];int aura;
 H win,d;int w,h,hot=-1,playing,frame,op,fresh,err,has;unsigned startTime;int placement[11];
 extern H (*MonitorFromWindow)(),(*GetMonitorInfoW)(),(*SetWindowLongW)(),(*GetWindowPlacement)(),(*SetWindowPlacement)(),(*SetCursor)();
 double a,mem;char s[64]="0";W expr[80],hist[80];
@@ -36,7 +36,7 @@ void update(int f){
  bi[1]=aura?1280:768;bi[2]=aura?-720:-540;
  if(aura){
  for(int i=0;i<11520;i++){
- int l=(aura==3?popFrames:aura==2?demonFrames:auraFrames)[f*11520+i];l=l<7?0:l>210?255:(l-6)*(420-l)/169;
+ int l=(aura==4?voxFrames:aura==3?popFrames:aura==2?demonFrames:auraFrames)[f*11520+i];l=l<7?0:l>210?255:(l-6)*(420-l)/169;
  unsigned char*g=digits+80*((i%160*7+i/160*3+f/8)%10);
  int*p=pixels+(i/160)*12800+i%160*8;
  for(int y=0;y<10;y++,p+=1280)for(int x=0;x<8;x++){int v=*g++;p[x]=((v>120?255:v*2)*l/255)*65793;}}
@@ -56,7 +56,7 @@ void press(int k){
  if(fresh){n=1;s[0]='0';s[1]=0;fresh=0;if(!op)expr[0]=0;}
  if(k=='.'){for(int j=0;j<n;j++)if(s[j]=='.')return;}else if(n==1&&*s=='0')n=0;
  if(n<16)s[n++]=k,s[n]=0;
- if((n==11&&atof(s)==88005553535.0)||(n==4&&atof(s)==4024)||(n==3&&atof(s)==666)||(n==4&&atof(s)==7474)){aura=atof(s)==7474?3:n==3?2:n==4;
+ if((n==11&&atof(s)==88005553535.0)||(n==4&&atof(s)==4024)||(n==3&&atof(s)==666)||(n==4&&atof(s)==7474)||(n==3&&atof(s)==889)){aura=atof(s)==889?4:atof(s)==7474?3:n==3?2:n==4;
  struct {int size;R screen,work;int flags;} mi={40,{0,0,GetSystemMetrics(0),GetSystemMetrics(1)}};
  GetMonitorInfoW(MonitorFromWindow(win,2),&mi);
  placement[0]=44;GetWindowPlacement(win,placement);
@@ -66,7 +66,7 @@ void press(int k){
  R r=mi.screen;
  SetWindowPos(win,-1L,r.x,r.y,r.r-r.x,r.b-r.y,0x60);
  SetCursor(0);
- op=expr[0]=0;show(0);update(0);PlaySoundW(aura==3?popSound:aura==2?demonSound:aura?auraSound:audio,0,7);startTime=GetTickCount();SetTimer(win,1,20,0);}
+ op=expr[0]=0;show(0);update(0);PlaySoundW(aura==4?voxSound:aura==3?popSound:aura==2?demonSound:aura?auraSound:audio,0,7);startTime=GetTickCount();SetTimer(win,1,20,0);}
  return;}
  double b=atof(s);
  switch(k){
@@ -96,7 +96,7 @@ H proc(H hwnd,unsigned m,H k,H l){
  if(m==15){H ps[16],dc=BeginPaint(hwnd,ps);R r;GetClientRect(hwnd,&r);w=r.r;h=r.b;
  if(w&&h){d=CreateCompatibleDC(dc);H bm=CreateCompatibleBitmap(dc,w,h),o=SelectObject(d,bm);SetBkMode(d,1);draw();BitBlt(dc,0,0,w,h,d,0,0,0xcc0020);SelectObject(d,o);DeleteObject(bm);DeleteDC(d);}EndPaint(hwnd,ps);return 0;}
  if(playing){
- if(m==275){unsigned elapsed=(unsigned)GetTickCount()-startTime,f=elapsed*(aura==3?30:aura?24:15)/1000;unsigned limit=aura==3?5445:aura==2?5508:3324;if(aura&&f>=limit)f=limit-1;if(elapsed>=(aura==3?181534:aura==2?229551:aura?138577:219067))stop();else if(f!=frame)update(f);return 0;}
+ if(m==275){unsigned elapsed=(unsigned)GetTickCount()-startTime,f=elapsed*(aura==3?30:aura?24:15)/1000;unsigned limit=aura==4?5733:aura==3?5445:aura==2?5508:3324;if(aura&&f>=limit)f=limit-1;if(elapsed>=(aura==4?238911:aura==3?181534:aura==2?229551:aura?138577:219067))stop();else if(f!=frame)update(f);return 0;}
  if(m==258&&k==27){stop();return 0;}}
  else if(m==512||m==513){
  int x=l&65535,y=l>>16,i=-1;
